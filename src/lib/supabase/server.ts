@@ -1,7 +1,12 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
-export async function createClient() {
+type Options = {
+  readOnly?: boolean
+  deferred?: Array<() => void>
+}
+
+export async function createClient({ readOnly = false, deferred }: Options = {}) {
   const store = await cookies()
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -10,7 +15,11 @@ export async function createClient() {
       cookies: {
         getAll: () => store.getAll(),
         setAll(values) {
-          values.forEach(({ name, value, options }) => store.set(name, value, options))
+          // Proxy refreshes the session before Server Components read cookies.
+          if (readOnly) return
+          const write = () => values.forEach(({ name, value, options }) => store.set(name, value, options))
+          if (deferred) deferred.push(write)
+          else write()
         },
       },
     },

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Navigation } from './navigation'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight, ArrowUp, Plus } from 'lucide-react'
@@ -10,7 +11,7 @@ function Brand() {
 }
 
 const questions = [
-  ['Do I need an account?', 'You can try the full sample project without signing up. Personal accounts are still in development.'],
+  ['Do I need an account?', 'You can try the full sample project without signing up. Create an account to save your student profile. Demo changes remain temporary.'],
   ['Does the demo save my work?', 'Changes stay in this page until you refresh it or reset the demo. Copy anything you want to keep before leaving.'],
   ['Can I use Habika with a group?', 'This first version is a personal workspace. You can use the demo to plan your part of a group project, but sharing and team invitations aren’t available yet.'],
   ['Can I use it before I have a title?', 'Yes. Give your project a working title, jot down possible research questions in Notes, and change the title as your idea takes shape.'],
@@ -22,7 +23,7 @@ export default function Home() {
       <div className="wrap header">
         <Brand />
         <Navigation />
-        <a className="button outline" href="#demo">Try Habika <ArrowUpRight size={18} /></a>
+        <Link className="button outline" href="/sign-up">Join Habika <ArrowUpRight size={18} /></Link>
       </div>
     </header>
     <main>

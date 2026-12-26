@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
@@ -21,6 +22,7 @@ export function Navigation() {
       <a href="#features">Features</a>
       <a href="#demo">How it works</a>
       <a href="#faq">FAQ</a>
+      <Link href="/sign-in">Sign in</Link>
     </div>
   </nav>
 }
