@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+supabase/.temp/
+supabase/.branches/
+.DS_Store
+Thumbs.db
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/

@@ -1,0 +1,3 @@
+body { margin: 0; background: #f8f4e9; color: #184e43; }
+main { min-height: 100svh; display: grid; justify-items: center; align-content: center; gap: 1rem; }
+h1 { margin: 0; font: 500 clamp(4rem, 10vw, 8rem)/1 Georgia, serif; letter-spacing: -.065em; }
