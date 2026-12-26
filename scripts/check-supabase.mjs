@@ -16,8 +16,11 @@ await response.json()
 console.log('Auth settings accessible')
 
 const client = createClient(url, key)
-const { error } = await client.from('habika_connection_probe').select('*')
-  .limit(0).abortSignal(AbortSignal.timeout(15000))
-// An empty schema has no probe table. PostgREST still confirms the request reached it.
-if (error && error.code !== 'PGRST205') throw new Error(error.message)
-console.log(error ? 'Data API reachable (probe table absent as expected)' : 'Data API reachable')
+for (const table of ['profiles', 'projects', 'tasks', 'notes', 'research_references']) {
+  const { status, error } = await client.from(table).select('id')
+    .limit(0).abortSignal(AbortSignal.timeout(15000))
+  if (status !== 401 || error?.code !== '42501') {
+    throw new Error(`Expected anonymous access denial for ${table}, got HTTP ${status} (${error?.code ?? 'no error'})`)
+  }
+  console.log(`${table}: anonymous reads denied`)
+}
