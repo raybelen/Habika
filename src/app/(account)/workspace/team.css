@@ -1,0 +1,32 @@
+.team { padding: 24px 0 }
+.teamBar, .teamRow, .teamBar label, .memberProgress { display: flex; align-items: center; gap: 12px }
+.teamBar, .memberProgress { justify-content: space-between }
+.teamBar { flex-wrap: wrap; margin-bottom: 18px }
+.teamBar p { font: 400 36px/1.2 var(--serif) }
+.teamBar h3 { margin: 0 }
+.team h3 { font-size: 32px }
+.team .button { min-height: 42px; padding: 0 16px }
+.team section { padding: 26px 0; border-top: 1px solid var(--line); min-width: 0 }
+.team > p { margin: 0 0 18px }
+.teamColumns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 6% }
+.teamColumns p, .teamRow { font-size: 15px }
+.teamRow, .memberProgress { padding: 14px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.teamRow > :first-child { flex: 1; min-width: 110px }
+.teamRow button:not(.button) { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; min-height: 40px }
+.teamRow small, .teamRow time { display: block; font-size: 14px }
+.memberProgress > div { width: 62%; font-size: 14px }
+.memberProgress progress { display: block; width: 100%; height: 6px; margin-top: 8px }
+.assignment { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,24%) minmax(0,21%) }
+.assignedStatus select, .assignment select { width: 100%; border: 1px solid #96a498; border-radius: 0; color: inherit; padding: 10px 6px; font: inherit; background: white }
+.team .quickAdd { grid-template-columns: minmax(0,1fr) }
+.workspaceProjects a svg { flex: none }
+@media(max-width:850px){
+  .teamColumns { grid-template-columns: minmax(0,1fr); gap: 0 }
+}
+@media(max-width:600px){
+  .assignment { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .assignment > div { grid-column: 1/-1 }
+  .memberProgress > div { width: 100% }
+}
+.assignedStatus { max-width: 100% }
+@media(max-width:560px) { .assignedStatus { margin-left: 30px } }

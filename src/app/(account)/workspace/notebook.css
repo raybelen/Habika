@@ -1,0 +1,42 @@
+.notebook { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 7% }
+.noteCollection, .brainstorm { border-top: 1px solid var(--line); padding-top: 24px }
+.noteHeading, .noteSearch, .noteSearch button, .brainstorm button, .noteRow, .noteTools, .noteEditor .noteCheck {
+  display: flex; align-items: center; gap: 12px;
+}
+.noteHeading, .brainstorm button { justify-content: space-between }
+.noteHeading h3 { margin: 0 }
+.noteHeading small { font: 600 15px 'DM Sans Variable', sans-serif }
+.noteHeading .button { min-height: 44px; padding: 0 16px; font-size: 15px; gap: 8px }
+.noteSearch { margin-top: 20px }
+.noteSearch label { flex: 1; position: relative; min-width: 0 }
+.noteSearch svg { flex: none }
+.noteSearch label svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%) }
+.noteSearch input[type=search] { margin: 0; padding-left: 38px; font-size: 16px }
+.noteSearch button { min-height: 46px; gap: 6px; padding-inline: 10px; font-size: 14px; border: 1px solid var(--ink) }
+.noteSearch button[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.noteCollection [role=status], .noNotes { margin: 18px 0; font-size: 15px }
+.noteRow { padding: 20px 0; border-bottom: 1px solid var(--line); align-items: start }
+.noteRead { text-align: left; flex: 1; min-width: 0 }
+.noteRead strong, .noteRead small { display: block }
+.noteRead strong { font-size: 19px; letter-spacing: -.02em }
+.noteRead span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #35473e; font-size: 15px; margin-top: 4px }
+.noteRead small { margin-top: 10px; font-size: 13px }
+.noteTools { gap: 0 }
+.noteTools button { display: grid; place-items: center; width: 38px; height: 40px }
+.noteTools button:hover { background: #e8ede2 }
+.noteRead:hover strong, .brainstorm button:hover, .moreNotes { text-decoration: underline; text-underline-offset: 4px }
+.brainstorm p { font-size: 15px; margin: 0 0 22px }
+.brainstorm button { width: 100%; padding: 16px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 550 }
+.brainstorm button:last-child { border-bottom: 1px solid var(--line) }
+.moreNotes { margin-top: 20px }
+.noteEditor { width: min(94%, 680px) }
+.noteEditor .noteCheck input { height: 18px }
+.noteEditor textarea { line-height: 1.55; max-height: 42dvh }
+body:has(.noteEditor[open]) { overflow: hidden }
+@media(max-width:760px) {
+  .notebook { grid-template-columns: minmax(0,1fr); gap: 32px }
+  .noteSearch { flex-wrap: wrap; gap: 8px }
+  .noteSearch label { flex-basis: 200px }
+  .noteTools { flex-direction: column }
+  .noteHeading .button { padding: 0 10px }
+}

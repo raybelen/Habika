@@ -1,0 +1,198 @@
+.dashboard { overflow-wrap: anywhere; padding-bottom: 72px }
+.dashboard .header { gap: 28px }
+.dashboard .profileLink, .target, .projectBar summary, .dashboard h3, .taskToggle button {
+  display: flex; align-items: center; gap: 10px;
+}
+.dashboard .profileLink { margin-left: auto; font-weight: 550; font-size: 15px }
+.dashboard .header form, .taskToggle { margin: 0 }
+.dashboard h1 { font-size: clamp(50px, 5.7vw, 82px); margin: 15px 0 20px }
+.dashboard h2 { font-size: clamp(38px, 4vw, 60px); margin: 10px 0 16px }
+.dashboard h3 { font-size: 34px; margin-bottom: 16px }
+.dashboard .eyebrow, .dashboard [role=alert] { color: #a83517 }
+.dashboard [role=alert], .dashboard [role=status] { margin-top: 20px }
+.dashboard main a, .dashboard .profileLink:hover { text-decoration: underline; text-underline-offset: 4px }
+.projectHeading { display: flex; justify-content: space-between; align-items: center; gap: 32px }
+.welcome { padding: 44px 0; border-bottom: 1px solid var(--line) }
+.firstProject, .columns { display: grid; align-items: start; gap: 9% }
+.firstProject { grid-template-columns: 44% 47%; padding: 48px 0; align-items: center }
+.firstProject p { max-width: 40ch; line-height: 1.65 }
+.demoHint { padding: 24px 0; border-top: 1px solid var(--line) }
+.demoHint a { margin-left: 4px; font-weight: 600 }
+.quickAdd { display: grid; margin: 0; gap: 18px; align-items: end }
+.quickAdd label { font-weight: 600; font-size: 15px; min-width: 0 }
+.quickAdd small { font-weight: 400; margin-left: 4px }
+.quickAdd input { height: 48px; font-size: 16px }
+.quickAdd .button { gap: 12px; min-height: 48px; width: fit-content; padding: 0 20px }
+.dashboard button:disabled { opacity: .6; cursor: wait }
+.projectBar, .taskFilters, .taskLine { display: flex; align-items: center; gap: 20px }
+.projectBar { padding: 18px 0; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative }
+.projectBar details { border: none; flex: none }
+.projectBar summary { padding: 10px 0; font-size: 16px }
+.projectBar .quickAdd { position: absolute; right: 0; top: 100%; padding: 24px; background: var(--paper); border: 1px solid var(--ink); width: min(400px,100%); z-index: 1 }
+.dashboard .taskFilters a { text-decoration: none; color: #536158 }
+.dashboard main a[aria-current], .dashboard main a:hover { color: var(--ink); text-decoration: underline var(--accent) 2px; text-underline-offset: 6px }
+.dashboard main a[aria-current] { font-weight: 700 }
+.projectHeading { padding: 36px 0 }
+.completion { width: 31%; flex: none; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline }
+.completion b { font: 400 36px var(--serif) }
+.completion progress { grid-column: 1/-1; width: 100%; height: 8px }
+.columns { grid-template-columns: 60% 31% }
+.columns section, .columns aside { border-top: 1px solid var(--line); padding-top: 24px; min-width: 0 }
+.columns aside h3:not(:first-child) { margin-top: 32px }
+.columns aside h3 small { font: 600 16px 'DM Sans Variable', sans-serif; margin-left: auto }
+.columns aside p { margin-bottom: 8px }
+.taskPages { display: flex; gap: 18px; align-items: baseline; margin-top: 16px }
+.welcome h1 em { margin-left: .04em }
+.taskFilters { margin-bottom: 20px; font-size: 15px }
+.taskLine { padding-block: 8px; border-bottom: 1px solid var(--line); gap: 12px }
+.taskLine time { font-size: 14px; flex: none }
+.taskToggle { display: block; flex: 1; min-width: 0 }
+.taskToggle button { text-align: left; min-height: 36px; width: 100% }
+.checkmark { width: 19px; height: 19px; border: 1px solid var(--ink); flex: none; display: grid; place-items: center }
+.checkmark:not(:empty) { background: var(--ink); color: white }
+.checkmark:not(:empty) + span { text-decoration: line-through }
+.columns section > .quickAdd { margin-top: 26px; grid-template-columns: minmax(0,1fr) 174px auto; gap: 12px }
+.quickAdd p { grid-column: 1/-1 }
+@media(max-width:1210px) {
+  .columns section > .quickAdd { grid-template-columns: 1fr 1fr }
+  .columns section > .quickAdd label:first-child { grid-column: 1/-1 }
+}
+@media(max-width:760px) {
+  .dashboard .header { gap: 14px }
+  .dashboard .profileLink { font-size: 14px; gap: 4px }
+  .dashboard .profileLink svg { display: none }
+  .dashboard .outline { padding-inline: 10px }
+  .firstProject, .columns, .projectHeading { display: grid; grid-template-columns: 100%; gap: 28px }
+  .firstProject { padding-block: 34px }
+  .completion { width: 100% }
+  .columns section > .quickAdd { grid-template-columns: 1fr auto }
+  .taskLine { flex-wrap: wrap }
+
+}
+@media(max-width:400px) {
+  .dashboard .header { gap: 8px }
+  .dashboard .profileLink { font-size: 13px }
+  .dashboard .brand { font-size: 23px }
+  .columns section > .quickAdd { grid-template-columns: 100% }
+}
+
+.projectDescription { white-space: pre-wrap; max-width: 62ch; margin-bottom: 16px }
+.projectMeta, .editLink, .editorActions, .archiveList > div { display: flex; align-items: center; gap: 16px }
+.projectMeta, .editorActions, .archiveList > div { flex-wrap: wrap }
+.projectMeta { font-size: 15px }
+.editLink { gap: 7px; font-weight: 600; font-size: 15px; min-height: 36px }
+.editLink:hover, .editorActions button:not(.button):hover { text-decoration: underline; text-underline-offset: 4px }
+.archiveList { border: none; border-bottom: 1px solid var(--line) }
+.archiveList summary { font-size: 16px; padding-block: 16px; justify-content: start }
+.archiveList summary::before { content: '+' }
+.archiveList[open] summary::before { content: '−' }
+.archiveList > div { justify-content: space-between; padding-bottom: 12px }
+.projectEditor, .formattingDialog { width: min(92%, 560px); max-height: 90dvh; padding: clamp(18px, 4vw, 34px); color: var(--ink); background: var(--paper); border: 1px solid var(--ink) }
+.projectEditor::backdrop, .formattingDialog::backdrop { background: rgb(8 35 26 / 45%) }
+.projectEditor fieldset { padding: 0; border: 0; margin: 0; min-width: 0 }
+.projectEditor fieldset:not([hidden]) { display: grid; gap: 16px }
+.quickAdd select { height: 48px; display: block; width: 100%; font: 400 16px 'DM Sans Variable', sans-serif; padding: 12px; border: 1px solid #96a498; color: inherit; background: white; margin-top: 6px }
+.projectEditor textarea { font-size: 16px }
+.projectDates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,180px),1fr)); gap: 16px }
+.editorActions button { min-height: 42px; font-weight: 600 }
+.editorActions button:nth-child(3) { color: #a83517; margin-left: auto }
+
+.manuscripts { border-block: 1px solid var(--line); margin-bottom: 30px }
+.manuscripts > summary { justify-content: start; padding-block: 16px; gap: 10px }
+.manuscripts > summary::after { content: '+'; margin-left: auto }
+.manuscripts[open] > summary::after { content: '−' }
+.manuscripts[open] summary svg { transform: none }
+.library { margin: 0; border: 0; padding: 22px 0 32px; display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 56fr); gap: 0 8%; min-width: 0 }
+.library > p { grid-column: 1/-1 }
+.library > p:empty { display: none }
+.library p { font-size: 15px; max-width: 65ch }
+.library label { display: block; font-size: 15px; font-weight: 600; min-width: 0 }
+.library small { font-weight: 400; display: block }
+.library > div > label { margin: 18px 0 }
+.library select { display: block; width: 100%; background: white; border: 1px solid #96a498; border-radius: 0; padding: 10px 6px; color: inherit; font: 400 16px/1.5 'DM Sans Variable', sans-serif; margin-top: 6px }
+.library input:not([type=checkbox]) { font-size: 16px }
+.library input[type=file] { background: transparent; padding: 6px; font-size: 14px }
+.library input::file-selector-button { background: var(--ink); border: 0; padding: 10px; font: inherit; color: white; cursor: pointer; margin-right: 10px }
+.draftActions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px }
+.library button:not(.button) { font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; min-height: 40px }
+.drafts button:last-child { color: #a83517 }
+.ruleReview { display: grid; gap: 16px; margin: 0; grid-template-columns: minmax(0,1fr) }
+.ruleReview summary { padding: 10px 0; font-size: 15px; text-decoration: underline }
+.ruleReview details p { margin-bottom: 8px }
+.ruleGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr)); gap: 12px }
+.margins { grid-template-columns: repeat(4,minmax(0,1fr)); text-transform: capitalize }
+.library .reviewCheck { display: flex; gap: 10px; align-items: center }
+@media(max-width:850px) {
+  .library { grid-template-columns: minmax(0,1fr); gap: 26px }
+}
+@media(max-width:480px) {
+  .margins { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+.draftPreview { white-space: pre-wrap; max-height: 60vh; overflow: auto; padding: 16px; border-block: 1px solid var(--line); line-height: 1.75; margin-block: 12px; background: white }
+.formattingDialog { width: min(94%, 760px); overscroll-behavior: contain }
+.formattingHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px }
+.formattingHeading h3 { margin: 0 }
+.formattingHeading button { display: grid; place-items: center; min-width: 40px }
+.formattingDialog [role=status]:empty { display: none }
+body:has(.formattingDialog[open]) { overflow: hidden }
+
+.dashboard.wrap { width: min(92%, 1500px); display: grid; grid-template-columns: 212px minmax(0,1fr); column-gap: clamp(32px,4vw,70px); position: relative }
+.dashboard .header { grid-column: 1/-1; grid-row: 1 }
+.dashboard main { grid-column: 2; min-width: 0 }
+.desktopNav { grid-column: 1; grid-row: 2; position: sticky; top: 0; align-self: start; padding: 46px 22px 24px 0; max-height: 100dvh; overflow-y: auto; border-right: 1px solid var(--line); min-height: calc(100dvh - 94px) }
+.workspaceNav { display: block; font-size: 15px }
+.workspaceNav .eyebrow { margin: 0 0 14px 12px; font-size: 11px }
+.workspaceNav a { display: flex; gap: 12px; align-items: center; padding: 12px; font-weight: 550 }
+.workspaceNav a:hover { text-decoration: none; background: #e8ede2 }
+.workspaceNav > a[aria-current] { color: var(--paper); background: var(--ink) }
+.workspaceProjects { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 26px }
+.workspaceProjects a { font-size: 14px; color: #536158; padding-block: 9px }
+.workspaceProjects a[aria-current] { color: var(--ink); font-weight: 700; background: #e8ede2 }
+.workspaceNav > p:last-child { font-size: 14px; padding: 18px 12px }
+.openNav, .workspaceDrawer { display: none }
+.sectionTitle { padding-top: 24px; border-bottom: 1px solid var(--line) }
+.manuscripts > summary[hidden] { display: none }
+.columns.fullTasks { grid-template-columns: minmax(0,1fr) }
+.priorityLinks { display: flex; gap: 12px 22px; align-items: center; flex-wrap: wrap; margin: 22px 0; font-size: 14px }
+.dashboard .priorityLinks a:not([aria-current]) { text-decoration: none }
+.taskText { flex: 1; min-width: 0 }
+.taskText p { white-space: pre-wrap; font-size: 14px; margin: 0 0 6px 30px }
+.taskBadges { display: flex; flex-wrap: wrap; gap: 10px; margin-left: 30px }
+.taskBadges small::first-letter { text-transform: uppercase }
+.overdue, .taskBadges .high { color: #a83517; font-weight: 600 }
+.editTask { width: 36px; height: 40px; display: grid; place-items: center }
+.editTask:hover { background: #e8ede2 }
+.manageTasks { display: inline-block; margin-top: 24px }
+@media(max-width:960px) {
+  .dashboard.wrap { display: block }
+  .desktopNav { display: none }
+  .openNav { display: grid; place-items: center; position: absolute; left: 0; top: 26px; width: 36px; height: 42px; z-index: 1 }
+  .dashboard .header { padding-left: 44px }
+  .workspaceDrawer[open] { display: block; position: fixed; inset: 0 auto 0 0; margin: 0; width: min(86vw,320px); height: 100dvh; max-height: none; padding: 22px; color: var(--ink); background: var(--paper); border: none; overscroll-behavior: contain }
+  .workspaceDrawer::backdrop { background: rgb(8 35 26 / 45%) }
+  .workspaceDrawer > button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto }
+  body:has(.workspaceDrawer[open]) { overflow: hidden }
+}
+@media(max-width:760px) {
+  .openNav { top: 17px }
+}
+@media(max-width:560px) {
+  .taskText { flex-basis: calc(100% - 54px) }
+  .taskLine time { order: 1; margin-left: 30px }
+  .taskLine { gap: 4px 10px }
+}
+@media(max-width:440px) {
+  .dashboard .profileLink { font-size: 0; width: 28px; height: 40px; justify-content: center; gap: 0 }
+  .dashboard .profileLink svg { display: block }
+  .dashboard .header { padding-left: 38px; gap: 6px }
+}
+@media(min-width:1211px) {
+  .columns.fullTasks section > .quickAdd { grid-template-columns: minmax(0,1fr) 174px 130px auto }
+}
+@media(min-width:761px) and (max-width:1210px) {
+  .columns.fullTasks section > .quickAdd label:first-child { grid-column: auto }
+}
+@media(min-width:401px) and (max-width:760px) {
+  .columns.fullTasks section > .quickAdd { grid-template-columns: 1fr 1fr }
+  .columns.fullTasks section > .quickAdd label:first-child { grid-column: 1/-1 }
+}

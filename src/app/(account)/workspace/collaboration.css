@@ -1,0 +1,41 @@
+.consultations { padding: 26px 0 }
+.teamPanel, .recordMeeting { border: 0; border-top: 1px solid var(--line) }
+.teamPanel[open], .recordMeeting[open], .roleRow details[open] { padding-bottom: 22px }
+.teamPanel summary, .recordMeeting summary, .convert summary { font-size: 17px; gap: 10px; padding-block: 18px }
+.teamPanel summary::after, .recordMeeting summary::after, .convert summary::after { content: '+'; font-size: 21px; line-height: 1 }
+.teamPanel[open] > summary::after, .teamPanel details[open] > summary::after,
+.recordMeeting[open] summary::after, .convert[open] summary::after { content: '−' }
+.teamPanel p { max-width: 66ch; font-size: 15px; margin-bottom: 12px; white-space: pre-wrap }
+.teamPanel label, .operation label { display: block; font-size: 15px; font-weight: 600 }
+.teamPanel select, .operation select { display: block; width: 100%; max-width: 420px; border-radius: 0; background: white; border: 1px solid #96a498; font: 400 16px 'DM Sans Variable', sans-serif; color: var(--ink); margin-top: 6px; padding: 11px }
+.operation { display: block; margin-top: 12px; max-width: 660px }
+.operation fieldset { border: 0; padding: 0; min-width: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: minmax(0,1fr) }
+.operation textarea, .operation input { font-size: 16px }
+.operation .button { justify-self: start; font-size: 15px }
+.projectCode { display: block; user-select: all; font: 600 22px monospace; letter-spacing: .1em }
+.codeButtons { display: flex; flex-wrap: wrap; align-items: start; gap: 10px }
+.roleRow { padding: 16px 0; border-top: 1px solid var(--line) }
+.roleRow details { border: 0; max-width: 660px }
+.roleRow summary { font-size: 15px; padding: 10px 0; justify-content: start; text-decoration: underline }
+.roleRow p { margin: 4px 0 }
+.revisionSummary { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 26px 0; border-top: 1px solid var(--line) }
+.revisionSummary h3 { margin: 0 }
+.meeting { margin-bottom: 32px }
+.meeting h4 { font-size: 19px; margin: 0 }
+.revisionRow { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(150px,1fr); align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line) }
+.revisionLabels { margin-top: 16px; background: #e8ede2; font-size: 14px; padding-inline: 10px }
+.feedback small { display: block; margin-top: 6px }
+.convert { grid-column: 2/-1; border: 0; min-width: 0 }
+.convert summary { justify-content: start; padding: 6px 0; font-size: 15px; text-decoration: underline; text-underline-offset: 4px }
+.convert[open] { grid-column: 1/-1 }
+.revisionRow:has(.convert[open]) .feedback { grid-column: 1/-1 }
+.revisionHelp { font-size: 15px }
+@media(max-width:760px) {
+  .revisionRow { grid-template-columns: minmax(0,1fr) minmax(136px,1fr); gap: 12px }
+  .revisionLabels { display: none }
+  .meeting > small { display: block; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+  .feedback, .convert { grid-column: 1/-1 }
+  .revisionRow .assignedStatus { margin: 0 }
+  .teamPanel summary { font-size: 16px }
+  .teamPanel .teamRow { flex-wrap: wrap }
+}

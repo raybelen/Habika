@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { ArrowUpRight, Plus, RotateCcw, X } from 'lucide-react'
 
@@ -25,7 +24,7 @@ const sample = {
   sources: [{ title: 'UNEP Food Waste Index Report 2024', url: 'https://www.unep.org/resources/publication/food-waste-index-report-2024' }],
 }
 
-export function Showcase() {
+export function Showcase({ children }: { children: React.ReactNode }) {
   const addForm = useRef<HTMLFormElement>(null)
   const [tab, select] = useState(1)
   const [project, setProject] = useState(sample)
@@ -33,24 +32,9 @@ export function Showcase() {
   const done = tasks.filter(task => task.done).length
 
   return <>
-    <section id="features" aria-label="Features" className="features wrap">
-      {sections.map(([name, description], i) => (
-        <a key={name} href="#demo" onClick={() => select(i)}>
-          <span className="print">
-            <Image src="/tools.png" alt="" width={200} height={200} style={{left: i % 2 ? '-100%' : 0, top: i > 1 ? '-100%' : 0}} />
-          </span>
-          <div><h3>{name}</h3><p>{description}</p></div>
-        </a>
-      ))}
-    </section>
-    <section className="demo" id="demo">
-      <div className="wrap split">
-        <div>
-          <div className="eyebrow">Interactive demo</div>
-          <h2>See how <em>it works.</em></h2>
-          <p aria-live="polite">{sections[tab][2]}</p>
-          <small>Changes last until you refresh this page.</small>
-        </div>
+    <section className="wrap hero">
+      {children}
+      <div id="demo" role="region" aria-label="Interactive demo" tabIndex={-1}>
         <div className="desk">
           <div className="projectTitle">
             <strong>{project.name.trim() || 'Untitled project'}</strong>
@@ -63,6 +47,7 @@ export function Showcase() {
               <button key={name} aria-pressed={tab === i} onClick={() => select(i)}>{name}</button>
             )}
           </div>
+          <p aria-live="polite">{sections[tab][2]}</p>
           {tab === 0 && <>
             <label>Project title<input value={project.name} maxLength={100} onChange={e => setProject({...project, name: e.target.value})} /></label>
             <label>Target date<input type="date" value={project.date} onChange={e => setProject({...project, date: e.target.value})} /></label>
@@ -109,7 +94,16 @@ export function Showcase() {
             </form>
           </>}
         </div>
+        <small>Demo changes last until you refresh this page.</small>
       </div>
+    </section>
+    <section id="features" aria-label="Features" className="features wrap">
+      {sections.map(([name, description], i) => (
+        <a key={name} href="#demo" onClick={() => select(i)}>
+          <span aria-hidden="true">0{i + 1}</span>
+          <div><h3>{name}</h3><p>{description}</p></div>
+        </a>
+      ))}
     </section>
   </>
 }

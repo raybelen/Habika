@@ -1,0 +1,42 @@
+.weekBar, .weekMove, .weekFilters, .weekFilters label, .agendaTask, .agendaMeta, .dayLabel, .milestone {
+  display: flex; align-items: center; gap: 12px;
+}
+.weekBar { justify-content: space-between; flex-wrap: wrap; padding-top: 32px }
+.dashboard .weekBar h2 { font-size: clamp(38px,3.5vw,54px); margin-bottom: 0 }
+.weekMove { gap: 0 }
+.dashboard .weekMove a, .addDay { display: grid; place-items: center; height: 40px; min-width: 40px; text-decoration: none }
+.dashboard .weekMove a { border: 1px solid var(--line); font-weight: 600; font-size: 14px }
+.weekMove a:nth-child(2) { padding: 0 16px; margin: 0 -1px }
+.dashboard .weekMove a:hover, .addDay:hover { background: var(--ink); color: var(--paper); text-decoration: none }
+.weekFilters { flex-wrap: wrap; gap: 16px 24px; margin: 26px 0 }
+.weekFilters select { width: min(100%, 255px); padding: 10px; background: white; color: inherit; font: inherit; border: 1px solid #96a498; border-radius: 0 }
+.weekFilters label { gap: 8px; font-size: 15px }
+.weekFilters small { margin-left: auto }
+.planner [role=status] { margin-bottom: 16px }
+.weekDay { display: grid; grid-template-columns: 19% minmax(0,1fr) 40px; gap: 22px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line) }
+.weekDay:last-of-type { border-bottom: 1px solid var(--line) }
+.dayLabel { min-height: 40px; font-weight: 600; font-size: 15px }
+.dayLabel time { font: 38px/1 var(--serif); min-width: 32px }
+.dayLabel strong { display: block; font-size: 12px }
+.weekDay[aria-current] .dayLabel { color: #a83517 }
+.dayItems > small { line-height: 40px }
+.dayItems > div + div { border-top: 1px solid #dce1d8; padding-top: 10px; margin-top: 10px }
+.agendaMeta { margin-left: 30px; font-size: 13px; flex-wrap: wrap; gap: 4px 14px; color: #536158 }
+.agendaMeta a { text-decoration-thickness: 1px }
+.agendaTask { align-items: start }
+.milestone { min-height: 40px; gap: 14px }
+.milestone svg { flex: none }
+.milestone a { font-weight: 600 }
+.milestone small { display: block; margin-top: 6px }
+@media(max-width: 1100px) {
+  .weekDay { grid-template-columns: 140px minmax(0,1fr) 40px; gap: 12px }
+  .weekFilters small { margin-left: 0 }
+}
+@media(max-width: 650px) {
+  .weekMove { margin-top: 8px }
+  .weekFilters select { width: 100% }
+  .weekDay { grid-template-columns: minmax(0,1fr) 40px; gap: 6px; padding: 14px 0 }
+  .dayItems { grid-row: 2; grid-column: 1/-1 }
+  .dayItems > small { line-height: 24px }
+  .dayLabel strong { display: inline; margin-left: 10px }
+}
