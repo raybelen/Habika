@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "check:supabase": "node --env-file=.env.local scripts/check-supabase.mjs",
+    "check:production": "node scripts/check-accounts.mjs --production",
     "check:accounts": "node scripts/check-accounts.mjs"
   },
   "dependencies": {

@@ -6,6 +6,10 @@ import { checkManuscripts } from './check-manuscripts.mjs'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
+import { execFileSync } from 'node:child_process'
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+import { createRequire } from 'node:module'
 import next from 'next'
 import { chromium } from 'playwright-core'
 
@@ -375,15 +379,31 @@ process.env.NEXT_PUBLIC_SUPABASE_URL = await listen(fixture)
 process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fixture'
 const server = createServer()
 const origin = await listen(server)
-const app = next({ dev: true, hostname: '127.0.0.1', port: server.address().port })
+const production = process.argv.includes('--production')
+let dir, app
 let browser
 let status = 1
 try {
+  if (production) {
+    // Bind the build to this run's fixture without replacing the developer's .next or .env.local.
+    mkdirSync('build', { recursive: true })
+    dir = mkdtempSync(join(process.cwd(), 'build', 'production-test-'))
+    for (const entry of ['package.json','tsconfig.json','next.config.ts','src','public']) {
+      cpSync(entry, join(dir, entry), { recursive: true })
+    }
+    const cli = createRequire(import.meta.url).resolve('next/dist/bin/next')
+    execFileSync(process.execPath, [cli, 'build'], { cwd: dir, stdio: 'inherit' })
+  }
+  app = next({ dir, dev: !production, hostname: '127.0.0.1', port: server.address().port })
   await app.prepare()
   server.on('request', app.getRequestHandler())
   browser = await chromium.launch({ channel: 'chrome' })
-  const context = await browser.newContext()
-  await check(await context.newPage(), origin)
+  const context = await browser.newContext({ timezoneId: process.env.HABIKA_TIMEZONE })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await check(page, origin)
+  assert.deepEqual(errors, [], 'Uncaught browser errors: ' + errors.join('\n'))
   console.log('Account browser checks passed with local fixtures.')
   status = 0
 } catch (error) {
@@ -392,7 +412,8 @@ try {
   await browser?.close()
   server.close()
   fixture.close()
-  await app.close()
+  await app?.close()
+  if (dir) rmSync(dir, {recursive:true, force:true, maxRetries:3})
   // Next's development watchers can otherwise keep the CLI process alive.
   process.exit(status)
 }

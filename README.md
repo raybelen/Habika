@@ -10,6 +10,22 @@ Copy `.env.example` to `.env.local` if missing. Use the project URL and publisha
 
 Run `npm run dev` and open http://localhost:3000. Use that exact host and port for account tests.
 
+## Real-world testing
+
+Run `npm run check:production` with Chrome installed. The script builds an isolated copy under `build/`, runs the student workflows against local fixtures, and removes the copy. Set `HABIKA_TIMEZONE` to an IANA time zone such as `Asia/Manila` or `America/Los_Angeles` to check calendar behavior. This does not test live mail, real students or hosted file storage.
+
+For a supervised pilot, use a disposable project, a sample manuscript and three consenting students in separate browser profiles. Keep real student work and private comments out of test reports.
+
+| Step | Expected result |
+| --- | --- |
+| Owner generates a code. Two students request access. | Neither can open the project before approval. Both see it after approval and refresh. |
+| Assign a research lead and record two adviser recommendations. Convert one to a task due next Monday. | The lead sees the task in the correct week. The other student can read it but cannot update it. |
+| The lead completes the revision on a phone. Refresh the owner's workspace. | Consultations, Tasks and Team agree on completion. Contribution history credits the lead. |
+| Both members submit distinct sample evaluations. | Each sees only their own submission. The owner sees both results without reviewer names. Neither submission appears in history. |
+| Upload a sample DOCX. Have a member download it, then remove that member and retry from their open tab. | A new download fails after removal. Already downloaded copies remain on the device. |
+
+Record the commit, device, browser, time zone, step, expected and observed behavior, and pass or fail. Stop the pilot if another student's private data is visible. Archive the test project when finished.
+
 ## Student accounts
 
 Use `/sign-up` or `/sign-in` to start. Supabase sends confirmation and recovery links to the configured Site URL. The root proxy forwards email codes to `/auth/callback`. Open the latest link in the same browser profile that requested it so the PKCE verifier cookie is available. Before deployment, set the hosted Supabase Auth Site URL to the public HTTPS origin and verify outbound email delivery.
